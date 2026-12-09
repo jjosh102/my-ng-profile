@@ -99,7 +99,10 @@
       <li><span class='career-period'>2012 – 2016</span><div><h3>Accenture</h3><p>Senior Software Engineer</p></div></li>
       <li><span class='career-period'>2011 – 2012</span><div><h3>Texas Instruments</h3><p>Application Developer</p></div></li>
     </ol>
-    <a class='text-link' href='https://www.linkedin.com/in/josh-piluden-b06798110/' target='_blank' rel='noopener noreferrer'>Full background on LinkedIn <svg class='link-arrow' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true' focusable='false'><path d='M7 17 17 7M7 7h10v10'/></svg></a>
+    <div class='background-actions'>
+      <a class='text-link' href='https://www.linkedin.com/in/josh-piluden-b06798110/' target='_blank' rel='noopener noreferrer'>Full background on LinkedIn <svg class='link-arrow' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true' focusable='false'><path d='M7 17 17 7M7 7h10v10'/></svg></a>
+      <button type='button' class='print-profile' (click)='printProfile()'><svg class='button-icon' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.75' stroke-linejoin='round' aria-hidden='true' focusable='false'><path d='M7 8V3h10v5M7 17H4V9h16v8h-3'/><path d='M7 14h10v7H7z'/></svg>Print profile</button>
+    </div>
   </div>
 </section>
 
@@ -134,11 +137,11 @@
     <h2 id='contact-title' class='section-label'>Get in touch</h2>
     <p>For project questions or a quick hello, email works best.</p>
   </div>
-  <div class='section-body'>
-    <a class='contact-email' [href]='"mailto:" + email'><span>{{ email }}</span><svg class='link-arrow' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true' focusable='false'><path d='M7 17 17 7M7 7h10v10'/></svg></a>
+  <div class='section-body contact-method'>
+    <p id='contact-address' class='contact-address'>{{ email }}</p>
     <div class='contact-actions'>
+      <a class='primary-link contact-mail' [href]='"mailto:" + email' aria-describedby='contact-address'>Write an email <svg class='link-arrow' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true' focusable='false'><path d='M7 17 17 7M7 7h10v10'/></svg></a>
       <button type='button' class='copy-email' (click)='copyEmail()'><svg class='button-icon' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.75' stroke-linejoin='round' aria-hidden='true' focusable='false'><rect x='9' y='9' width='12' height='12' rx='2'/><path d='M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1'/></svg>Copy email</button>
-      <button type='button' class='print-profile' (click)='printProfile()'><svg class='button-icon' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.75' stroke-linejoin='round' aria-hidden='true' focusable='false'><path d='M7 8V3h10v5M7 17H4V9h16v8h-3'/><path d='M7 14h10v7H7z'/></svg>Print profile</button>
     </div>
     <p class='copy-status' role='status' aria-atomic='true'>{{ copyStatus() }}</p>
   </div>

@@ -432,19 +432,26 @@ body:has(.screenshot-dialog[open]) { overflow: hidden; }
 .resource-link:hover strong, .resource-link:focus-visible strong { text-decoration: underline; }
 .resource-arrow { color: var(--accent-soft); }
 
-/* The address is readable and selectable even without a mail app or clipboard. */
-.section-row.contact-section { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: clamp(2rem, 5vw, 4rem); padding-block: clamp(3.5rem, 6vw, 5rem); }
+/* Keep the address selectable and the email actions together. */
+.background-actions, .contact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem .85rem;
+}
+.background-actions { margin-top: .75rem; }
+.section-row.contact-section { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: clamp(1.25rem, 5vw, 4rem); padding-block: clamp(3rem, 6vw, 4.5rem); }
 .contact-heading .section-label { font-size: clamp(2rem, 3.4vw, 2.75rem); line-height: 1.15; letter-spacing: -.045em; }
-.contact-heading > p { margin: 1.25rem 0 0; max-width: 40ch; color: var(--muted); font-size: 1rem; line-height: 1.8; }
-.contact-email { display: inline-flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; width: 100%; max-width: 100%; padding-bottom: 12px; border-bottom: 1px solid var(--border-strong); font-size: clamp(1rem, 1.8vw, 1.5rem); font-weight: 600; text-decoration: none; }
-.contact-email > span { min-width: 0; overflow-wrap: anywhere; }
-.contact-email:hover > span { text-decoration: underline; }
-.contact-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; margin-top: 1rem; }
-.copy-email, .print-profile { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: .6rem .9rem; border: 1px solid var(--border-strong); border-radius: 8px; background: var(--surface); color: var(--foreground); font-size: .85rem; }
-.copy-email:hover, .print-profile:hover { background: var(--surface-soft); }
+.contact-heading > p { margin: .75rem 0 0; max-width: 40ch; color: var(--muted); font-size: 1rem; line-height: 1.7; }
+.contact-method { min-width: 0; padding: clamp(1rem, 3vw, 1.875rem); border: 1px solid var(--border); border-radius: 12px; background: var(--surface); }
+.contact-method > .contact-address { color: var(--foreground); font-size: clamp(1rem, 2.1vw, 1.35rem); font-weight: 650; margin: 0 0 .875rem; overflow-wrap: anywhere; }
+.contact-mail { gap: .5rem; min-height: 44px; padding: .5rem .875rem; }
+.copy-email, .print-profile { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: .5rem .75rem; border: 1px solid var(--border-strong); border-radius: 8px; background: var(--background); color: var(--foreground); font-size: .85rem; }
+.copy-email:hover, .print-profile:hover { background: var(--surface-soft); border-color: var(--accent); }
 .button-icon { flex: 0 0 16px; width: 16px; height: 16px; }
 .print-source { display: none; }
-.section-body > .copy-status { min-height: 1.6em; margin-top: .65rem; font-size: .85rem; }
+.contact-method > .copy-status { margin: .5rem 0 0; font-size: .85rem; }
+.contact-method > .copy-status:empty { margin: 0; }
 
 /* Footer and routing fallback */
 .site-footer {
@@ -517,7 +524,7 @@ body:has(.screenshot-dialog[open]) { overflow: hidden; }
   html, body { background: #fff; color: #111; font-size: 10.5pt; }
   h1, h2, h3, a { color: #111; }
   app-header, app-footer, .skip-link, .hero-actions, .project-preview,
-  .screenshot-dialog, .copy-email, .print-profile, .copy-status { display: none !important; }
+  .screenshot-dialog, .contact-actions, .print-profile, .copy-status { display: none !important; }
   .site-shell { min-height: 0; }
   .site-main { width: 100%; }
   .hero { padding: 0 0 12px; }
@@ -566,8 +573,6 @@ body:has(.screenshot-dialog[open]) { overflow: hidden; }
   .section-row.contact-section { display: block; padding-block: 14px; }
   .contact-heading .section-label { font-size: 12pt; }
   .contact-heading > p { margin: 0 0 8px; font-size: 10pt; line-height: 1.5; }
-  .contact-email { padding: 0; border: 0; }
-  .contact-email .link-arrow { display: none; }
-  .contact-actions { margin-top: 6px; }
-  .contact-email { min-height: 0; font-size: 10pt; }
+  .contact-method { padding: 0; border: 0; background: none; }
+  .contact-method > .contact-address { margin: 0; font-size: 10pt; }
 }
