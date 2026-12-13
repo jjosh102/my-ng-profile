@@ -29,15 +29,19 @@ export class Header {
     const update = () => {
       frame = 0;
       const sections = this.document.querySelectorAll<HTMLElement>('main section[id]');
-      const activationLine = (this.document.querySelector('app-header')?.getBoundingClientRect().height ?? 0) + 32;
+      const headerHeight = this.document.querySelector('app-header')?.getBoundingClientRect().height ?? 0;
+      const activationLine = headerHeight + 32;
       let active = '';
       for (const section of sections) {
         if (section.getBoundingClientRect().top > activationLine) break;
         active = section.id;
       }
-      // The last, short section may never reach the activation line.
+      // Two targets can land at the same scroll position on a tall screen.
       if (sections.length && view.scrollY > 0 && view.scrollY + view.innerHeight >= this.document.documentElement.scrollHeight - 2) {
-        active = sections[sections.length - 1].id;
+        const target = this.document.getElementById(view.location.hash.slice(1));
+        active = target?.matches('main section[id]') && target.getBoundingClientRect().top >= headerHeight
+          ? target.id
+          : sections[sections.length - 1].id;
       }
       this.activeSection.set(active);
     };
