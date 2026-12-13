@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 170" fill="none" stroke="#183e39" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+  <style>
+    @media (prefers-color-scheme: dark) {
+      .glint { fill: #7ccbb7 }
+      .rays { stroke: #7ccbb7 }
+    }
+  </style>
+  <ellipse cx="104" cy="151" rx="69" ry="6" fill="#439889" opacity=".18" stroke="none"/>
+  <g transform="rotate(-10 90 90)">
+    <rect x="35" y="37" width="115" height="102" rx="12" fill="#26685b"/>
+    <rect x="31" y="33" width="115" height="102" rx="12" fill="#fffdf6"/>
+    <path d="M31 63V45q0-12 12-12h91q12 0 12 12v18Z" fill="#6ac4ae"/>
+    <rect x="52" y="23" width="9" height="22" rx="4.5" fill="#fffdf6"/>
+    <rect x="114" y="23" width="9" height="22" rx="4.5" fill="#fffdf6"/>
+    <path d="M47 79h9m12 0h9m12 0h9m12 0h9M47 97h9m33 0h9m12 0h9m-72 18h9m12 0h9m12 0h9" stroke-width="4" opacity=".6"/>
+    <rect x="62" y="87" width="21" height="21" rx="5" fill="#a4e3ca" stroke-width="2"/>
+    <path d="m68 97 3 3 6-7" stroke-width="2.3"/>
+  </g>
+  <g transform="rotate(12 136 107)">
+    <path d="M108 68h57v78l-7-6-7 6-7-6-7 6-7-6-7 6-7-6-8 6Z" fill="#fffdf6"/>
+    <path d="M121 81h21m-21 10h32m-32 10h14m13 0h5m-32 12h32" stroke-width="2.3"/>
+    <path d="M121 125h19" stroke="#308677" stroke-width="4"/>
+  </g>
+  <g class="glint" fill="#183e39" stroke="none">
+    <path d="M162 27q0 12 11 12-11 0-11 12 0-12-11-12 11 0 11-12ZM19 89q0 8 7 8-7 0-7 8 0-8-7-8 7 0 7-8Z"/>
+    <circle cx="175" cy="54" r="2.5"/>
+  </g>
+  <path class="rays" d="m25 30-6-6m17 0-2-9" stroke-width="2.3"/>
+</svg>

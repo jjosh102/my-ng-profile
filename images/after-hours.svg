@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 320" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <style>
+    svg { --ink: #252528; --sky: #ffebcd; --desk: #252528; --star: #252528; --shade: #e8e6df; --leaf: #abc8ae }
+    @media (prefers-color-scheme: dark) {
+      svg { --sky: #3e3229; --desk: #bdb9af; --star: #ffe3af; --shade: #383739; --leaf: #8eae99 }
+    }
+  </style>
+  <defs>
+    <path id="spark" d="M0-12Q1-1 10 0 1 1 0 12-1 1-10 0-1-1 0-12Z"/>
+    <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
+      <path d="M1 0V5" stroke="#252528" stroke-width="1.4"/>
+    </pattern>
+  </defs>
+  <path fill="var(--sky)" d="M68 261a194 194 0 1 1 388 0Z"/>
+  <g stroke="var(--desk)" stroke-width="2.5">
+    <path d="M23 263h474m-416 17h70m13 0h15m197 7h54m-306 12h6m75-3h95m157-20h10M6 263h5"/>
+    <path d="M78 269h250m-33-1h109m-243 7h71" opacity=".3"/>
+  </g>
+  <g fill="var(--star)">
+    <use href="#spark" x="110" y="94"/>
+    <use href="#spark" transform="translate(370 43) scale(.86)"/>
+    <use href="#spark" transform="translate(434 93) scale(.58)"/>
+    <use href="#spark" transform="translate(51 174) scale(.58)"/>
+    <circle cx="132" cy="59" r="2.6"/><circle cx="467" cy="117" r="2.7"/><circle cx="88" cy="119" r="2"/>
+  </g>
+  <g stroke="var(--star)" stroke-width="3.5" transform="rotate(10 389 104)">
+    <path d="M381 109V85l20-7v23m-20-9 20-7"/>
+    <g fill="var(--star)"><ellipse cx="376" cy="110" rx="5.2" ry="4"/><ellipse cx="396" cy="102" rx="5.2" ry="4"/></g>
+  </g>
+  <g stroke="var(--ink)" stroke-width="3.6">
+    <!-- A little plant behind the mug. -->
+    <g transform="translate(19)">
+      <g fill="var(--leaf)" stroke-width="3">
+        <path d="M426 181q-38-17-33-49 32 2 33 49Z"/>
+        <path d="M427 177q-7-44 25-55 3 33-25 55Z"/>
+        <path d="M429 192q5-33 46-33-15 31-46 33Z"/>
+        <path d="M429 204q-34 1-49-28 31-1 49 28Z"/>
+        <path d="M429 218q-6-53 12-78m-15 44-20-35m21 45 31-25" fill="none" stroke-width="2"/>
+    </g>
+    <path d="M399 215h57l-7 42q-1 6-7 6h-29q-6 0-7-6Z" fill="#e5dfd1"/>
+    <path d="M405 218h42q-11 14-7 45h-27q-6 0-7-6Z" fill="url(#hatch)" stroke="none"/>
+    <rect x="394" y="207" width="66" height="13" rx="4" fill="#fffdf6"/>
+    </g>
+    <!-- Obaki, listening to music. -->
+    <g transform="translate(3 -14) rotate(-7 256 143)">
+      <path d="M170 125C171 14 337 6 342 123" stroke-width="17"/>
+      <path d="M170 125C171 14 337 6 342 123" stroke="#f8b661" stroke-width="9"/>
+      <path d="M165 181c10-22 2-49 14-76 24-57 117-69 149 1 14 31 4 70 28 104 10 15-1 28-19 28-15 0-19-12-32-12-14 0-17 14-33 14-15 0-18-14-31-14-12 0-18 11-31 11-42 0-59-25-45-56Z" fill="#fffdf8"/>
+      <path d="M304 89c21 28 12 71 26 106 6 16-7 26-19 29 12 0 17 14 33 11 14-3 18-12 10-24-24-33-13-74-29-105l-5-9Z" fill="#e5e3de" stroke="none"/>
+      <rect x="156" y="117" width="28" height="52" rx="13" fill="#ffbc63"/>
+      <rect x="183" y="110" width="114" height="63" rx="31.5" fill="var(--ink)"/>
+      <path d="M196 131q6-12 22-12" stroke="#535357" stroke-width="3"/>
+      <g stroke="none" fill="#fffdf6">
+        <ellipse cx="214" cy="142" rx="6.7" ry="12"/>
+        <ellipse cx="257" cy="142" rx="6.7" ry="12"/>
+      </g>
+      <path d="M185 179h11m85 1h11" stroke="#efa462" stroke-width="6"/>
+      <rect x="319" y="114" width="27" height="65" rx="13" fill="var(--ink)"/>
+      <rect x="329" y="119" width="27" height="54" rx="13" fill="#ffbc63"/>
+      <path d="M347 131v19" stroke="#fff3d0" stroke-width="4"/>
+      <path d="M335 179q12 69-70 68" stroke-width="3"/>
+      <path d="M302 200c-10-10-39-6-44 12-5 17 20 25 40 11" fill="#fffdf8"/>
+    </g>
+    <!-- Keyboard, lid and inset code mark. -->
+    <g transform="translate(17 50) scale(.94 .81)">
+      <path d="M116 249h202v5q0 9-13 9H128q-12 0-12-14Z" fill="#aaa9af"/>
+      <path d="M130 249 91 151q-3-10 8-10h143q9 0 12 9l36 99Z" fill="#8b8b94"/>
+      <path d="M122 249 85 152q-4-11 7-11h142q9 0 12 9l36 99Z" fill="#dedee2"/>
+      <path d="m99 151 32 86m5 3h28" stroke="#fff" stroke-width="3"/>
+      <path d="M122 249h160v3q-1 11-15 11H135q-12 0-13-14Z" fill="#e8e8eb"/>
+      <path d="m159 187-9 9 15 8m27-17 15 9-9 8m-16-23-6 29" stroke-width="5"/>
+    </g>
+    <!-- Coffee -->
+    <g transform="translate(18)">
+      <path d="M394 225q28-6 21 13-3 8-21 9" stroke-width="12"/>
+      <path d="M394 225q28-6 21 13-3 8-21 9" stroke="#ffbf6e" stroke-width="5"/>
+      <path d="M342 215h58v25q0 23-18 23h-22q-18 0-18-23Z" fill="#ffbf6e"/>
+      <path d="M350 225v13q0 13 8 16" stroke="#fff3d0"/>
+      <path d="M359 204c-8-12 10-14 1-28m13 27c-7-10 8-13 2-21" stroke="var(--desk)" stroke-width="2.7"/>
+    </g>
+  </g>
+</svg>
