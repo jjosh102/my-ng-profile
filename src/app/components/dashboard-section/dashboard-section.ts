@@ -1,16 +1,40 @@
 import { Component, DestroyRef, DOCUMENT, inject, signal } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { NgTemplateOutlet } from '@angular/common';
 
 @Component({
   selector: 'app-dashboard-section',
   standalone: true,
-  imports: [RouterLink],
+  imports: [NgTemplateOutlet],
   templateUrl: './dashboard-section.html',
 })
 export class DashboardSection {
   private readonly document = inject(DOCUMENT);
   private readonly destroyRef = inject(DestroyRef);
   readonly email = 'joshuajpiluden@gmail.com';
+  readonly experience = [
+    { company: 'IBM', role: 'Senior Application Developer', start: 2016 },
+    { company: 'Accenture', role: 'Senior Software Engineer', start: 2012, end: 2016 },
+    { company: 'Texas Instruments', role: 'Application Developer', start: 2011, end: 2012 },
+  ];
+  readonly apps = [
+    {
+      slug: 'bayadak',
+      title: 'Bayadak',
+      url: 'https://bayadak.jjosh.dev/',
+      summary: 'Track bills and payments in an encrypted vault.',
+    },
+    {
+      slug: 'buyaek',
+      title: 'Buyaek',
+      url: 'https://buyaek.jjosh.dev/',
+      summary: 'Discover movies, TV shows, anime and games.',
+    },
+  ];
+  readonly resources = [
+    { title: 'Notes', url: 'https://jjosh.dev/notes/' },
+    { title: 'Guides', url: 'https://jjosh.dev/guides/' },
+    { title: 'Documentation', url: 'https://docs.jjosh.dev/' },
+  ];
   readonly copyStatus = signal('');
   readonly previewOpened = signal(false);
   readonly previewZoomed = signal(false);

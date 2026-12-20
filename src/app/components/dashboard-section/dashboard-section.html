@@ -1,70 +1,72 @@
 <section class='hero' aria-labelledby='intro-title'>
   <div class='hero-layout'>
     <div class='hero-copy'>
-      <p class='eyebrow'>Software developer <span aria-hidden='true'></span> Philippines</p>
-      <h1 id='intro-title'>Hi, I’m <span>Josh.</span></h1>
-      <p class='hero-intro'>I build web apps and automate everyday tasks with C#, .NET, Angular, and PostgreSQL.</p>
-      <p class='print-source'>Josh Piluden · https://jjosh.dev/</p>
+      <p class='location'>
+        <svg width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.8' aria-hidden='true'>
+          <path d='M20 10c0 5.8-8 12-8 12s-8-6.2-8-12a8 8 0 1 1 16 0Z'/>
+          <circle cx='12' cy='10' r='2.75'/>
+        </svg>
+        Philippines
+      </p>
+      <h1 id='intro-title'>Josh Piluden</h1>
+      <p class='hero-role'>{{ experience[0].role }} at <strong>{{ experience[0].company }}</strong></p>
+      <p class='print-source'>https://jjosh.dev/</p>
       <div class='hero-actions'>
-        <a class='primary-link' routerLink='/' fragment='work'>See my work <svg class='link-arrow' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true' focusable='false'><path d='M12 4v16m-7-7 7 7 7-7'/></svg></a>
-        <a class='text-link' href='mailto:joshuajpiluden@gmail.com'>Email me <svg class='link-arrow' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true' focusable='false'><path d='M7 17 17 7M7 7h10v10'/></svg></a>
+        <a [href]='"mailto:" + email' class='primary-link'>
+          <svg width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linejoin='round' aria-hidden='true'>
+            <rect x='2' y='4' width='20' height='16' rx='3' />
+            <path d='m3 6 9 7 9-7' />
+          </svg>
+          Email me
+        </a>
+        <a href='https://github.com/jjosh102' target='_blank' rel='noopener noreferrer' aria-label='GitHub (opens in a new tab)'>GitHub <ng-container *ngTemplateOutlet="externalArrow" /></a>
+        <a href='https://www.linkedin.com/in/josh-piluden-b06798110/' target='_blank' rel='noopener noreferrer' aria-label='LinkedIn (opens in a new tab)'>LinkedIn <ng-container *ngTemplateOutlet="externalArrow" /></a>
       </div>
     </div>
-    <img class='hero-art' src='images/after-hours.svg' width='520' height='320' alt=''>
+    <img class='hero-art' src='images/after-hours.svg' width='520' height='320' alt='' />
   </div>
 </section>
 
 <section id='work' tabindex='-1' class='section-row work-section' aria-labelledby='work-title'>
-  <div class='work-heading'>
-    <h2 id='work-title' class='section-label work-title'>Selected work</h2>
-    <a class='github-link' href='https://github.com/jjosh102' target='_blank' rel='noopener noreferrer' aria-label='GitHub profile (opens in a new tab)'>GitHub <svg class='link-arrow' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true' focusable='false'><path d='M7 17 17 7M7 7h10v10'/></svg></a>
-  </div>
+  <h2 id='work-title' class='section-label'>Selected work</h2>
   <div class='section-body'>
-    <div class='app-showcase' aria-label='Personal apps'>
-      <article class='app-project' data-project='bayadak' aria-labelledby='bayadak-title'>
-        <div class='app-copy'>
-          <div class='app-identity'>
-            <p class='app-category'>Bills and reminders</p>
-            <h3 id='bayadak-title'>Bayadak</h3>
+    <div class='app-showcase'>
+      @for (app of apps; track app.slug) {
+        <article class='app-project' [attr.data-project]='app.slug' [attr.aria-labelledby]='app.slug + "-title"'>
+          <div class='project-copy'>
+            <h3 [id]='app.slug + "-title"'>
+              <a class='app-launch' [href]='app.url' target='_blank' rel='noopener noreferrer'
+                 [attr.aria-label]='"Open " + app.title + " (opens in a new tab)"'>
+                {{ app.title }} <ng-container *ngTemplateOutlet="externalArrow" />
+              </a>
+            </h3>
+            <p class='app-summary'>{{ app.summary }}</p>
           </div>
-          <img class='app-art' src='images/bayadak-art.svg' alt='' width='200' height='170'>
-          <p class='app-summary'>Track recurring bills and payments in a private, encrypted vault.</p>
-        </div>
-        <div class='project-actions'>
-          <a class='app-launch' href='https://bayadak.jjosh.dev/' target='_blank' rel='noopener noreferrer' aria-label='Open Bayadak (opens in a new tab)'>Open Bayadak <svg class='link-arrow' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true' focusable='false'><path d='M7 17 17 7M7 7h10v10'/></svg></a>
-          <a class='project-link' href='https://jjosh.dev/work/bayadak/' target='_blank' rel='noopener noreferrer' aria-label='Project notes for Bayadak (opens in a new tab)'>Project notes <svg class='link-arrow' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true' focusable='false'><path d='M7 17 17 7M7 7h10v10'/></svg></a>
-        </div>
-      </article>
-      <article class='app-project' data-project='buyaek' aria-labelledby='buyaek-title'>
-        <div class='app-copy'>
-          <div class='app-identity'>
-            <p class='app-category'>Media discovery</p>
-            <h3 id='buyaek-title'>Buyaek</h3>
-          </div>
-          <img class='app-art' src='images/buyaek-art.svg' alt='' width='200' height='170'>
-          <p class='app-summary'>Discover movies, TV, anime, and games in one place.</p>
-        </div>
-        <div class='project-actions'>
-          <a class='app-launch' href='https://buyaek.jjosh.dev/' target='_blank' rel='noopener noreferrer' aria-label='Open Buyaek (opens in a new tab)'>Open Buyaek <svg class='link-arrow' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true' focusable='false'><path d='M7 17 17 7M7 7h10v10'/></svg></a>
-          <a class='project-link' href='https://jjosh.dev/work/buyaek/' target='_blank' rel='noopener noreferrer' aria-label='Project notes for Buyaek (opens in a new tab)'>Project notes <svg class='link-arrow' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true' focusable='false'><path d='M7 17 17 7M7 7h10v10'/></svg></a>
-        </div>
-      </article>
+          <img class='app-art' [src]='"images/" + app.slug + "-art.svg"' alt='' width='200' height='170'>
+          <a class='project-link' [href]='"https://jjosh.dev/work/" + app.slug + "/"' target='_blank' rel='noopener noreferrer'
+             [attr.aria-label]='"Project notes for " + app.title + " (opens in a new tab)"'>
+            Project notes <ng-container *ngTemplateOutlet="externalArrow" />
+          </a>
+        </article>
+      }
     </div>
 
     <article class='community-project' aria-labelledby='bagiyo-title'>
       <div class='community-copy'>
-        <p class='project-kicker'>Community project</p>
-        <h3 id='bagiyo-title'>Bagiyo</h3>
-        <p>Check power interruptions, weather bulletins, and community updates for Baguio City and Benguet.</p>
-        <div class='project-actions'>
-          <a class='project-link' href='https://bagiyo.org/' target='_blank' rel='noopener noreferrer' aria-label='Visit Bagiyo (opens in a new tab)'>Visit Bagiyo <svg class='link-arrow' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true' focusable='false'><path d='M7 17 17 7M7 7h10v10'/></svg></a>
-          <a class='project-link' href='https://jjosh.dev/work/bagiyo/' target='_blank' rel='noopener noreferrer' aria-label='Project notes for Bagiyo on jjosh.dev (opens in a new tab)'>Project notes <svg class='link-arrow' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true' focusable='false'><path d='M7 17 17 7M7 7h10v10'/></svg></a>
-        </div>
+        <h3 id='bagiyo-title'>
+          <a class='app-launch' href='https://bagiyo.org/' target='_blank' rel='noopener noreferrer' aria-label='Visit Bagiyo (opens in a new tab)'>
+            Bagiyo <ng-container *ngTemplateOutlet="externalArrow" />
+          </a>
+        </h3>
+        <p>Power outages and weather alerts for Baguio and Benguet.</p>
+        <a class='project-link' href='https://jjosh.dev/work/bagiyo/' target='_blank' rel='noopener noreferrer' aria-label='Project notes for Bagiyo (opens in a new tab)'>
+          Project notes <ng-container *ngTemplateOutlet="externalArrow" />
+        </a>
       </div>
       <figure class='project-preview'>
         <button #previewTrigger type='button' class='preview-trigger' aria-haspopup='dialog' aria-controls='project-preview-dialog' aria-label='View screenshot of Bagiyo' (click)='openPreview(projectPreview, previewViewport)'>
           <img src='images/bagiyo-preview.webp' width='1200' height='589' alt='Bagiyo local updates dashboard with power notices, scheduled outages, and area filters' loading='lazy' decoding='async'>
-          <span class='preview-caption'>View screenshot <svg class='link-arrow' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true' focusable='false'><path d='M7 17 17 7M7 7h10v10'/></svg></span>
+          <span class='preview-caption'>View screenshot <ng-container *ngTemplateOutlet="externalArrow" /></span>
         </button>
       </figure>
       <dialog #projectPreview id='project-preview-dialog' class='screenshot-dialog' aria-labelledby='preview-title' aria-describedby='preview-help' [attr.data-zoomed]='previewZoomed()' (click)='closePreviewOnBackdrop($event, projectPreview)' (close)='previewTrigger.focus({ preventScroll: true })'>
@@ -88,26 +90,22 @@
 
 <section id='about' tabindex='-1' class='section-row background-section' aria-labelledby='about-title'>
   <div class='background-intro'>
-    <h2 id='about-title' class='section-label'>Professional background</h2>
-    <p>I build and support business applications, reports, and workflow tools.</p>
+    <h2 id='about-title' class='section-label'>Experience</h2>
+    <p>I build web apps and automate reporting with C#, .NET, Angular and PostgreSQL.</p>
   </div>
   <div class='section-body'>
     <ol class='career-history' role='list' aria-label='Career history'>
-      <li>
-        <div><h3>IBM</h3><p class='career-role'>Senior Application Developer</p></div>
-        <p class='career-period'><time datetime='2016'>2016</time> – present</p>
-      </li>
-      <li>
-        <div><h3>Accenture</h3><p class='career-role'>Senior Software Engineer</p></div>
-        <p class='career-period'><time datetime='2012'>2012</time> – <time datetime='2016'>2016</time></p>
-      </li>
-      <li>
-        <div><h3>Texas Instruments</h3><p class='career-role'>Application Developer</p></div>
-        <p class='career-period'><time datetime='2011'>2011</time> – <time datetime='2012'>2012</time></p>
-      </li>
+      @for (job of experience; track job.start) {
+        <li>
+          <div><h3>{{ job.company }}</h3><p class='career-role'>{{ job.role }}</p></div>
+          <p class='career-period'>
+            <time [attr.datetime]='job.start'>{{ job.start }}</time> –
+            @if (job.end) { <time [attr.datetime]='job.end'>{{ job.end }}</time> } @else { present }
+          </p>
+        </li>
+      }
     </ol>
     <div class='background-actions'>
-      <a class='text-link' href='https://www.linkedin.com/in/josh-piluden-b06798110/' target='_blank' rel='noopener noreferrer'>View on LinkedIn <svg class='link-arrow' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true' focusable='false'><path d='M7 17 17 7M7 7h10v10'/></svg></a>
       <button type='button' class='print-profile' (click)='printProfile()'><svg class='button-icon' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.75' stroke-linejoin='round' aria-hidden='true' focusable='false'><path d='M7 8V3h10v5M7 17H4V9h16v8h-3'/><path d='M7 14h10v7H7z'/></svg>Print profile</button>
     </div>
   </div>
@@ -117,39 +115,30 @@
   <h2 id='notes-title' class='section-label'>Resources</h2>
   <div class='section-body'>
     <ul class='resource-list'>
-      <li>
-        <a class='resource-link' href='https://jjosh.dev/notes/' target='_blank' rel='noopener noreferrer' aria-label='Notes on jjosh.dev (opens in a new tab)'>
-          <span class='resource-copy'><strong>Notes</strong><span>What I’ve learned from building and running my apps.</span></span>
-          <svg class='resource-arrow link-arrow' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true' focusable='false'><path d='M7 17 17 7M7 7h10v10'/></svg>
-        </a>
-      </li>
-      <li>
-        <a class='resource-link' href='https://jjosh.dev/guides/' target='_blank' rel='noopener noreferrer' aria-label='Guides on jjosh.dev (opens in a new tab)'>
-          <span class='resource-copy'><strong>Guides</strong><span>Step-by-step instructions for setting up the tools I use.</span></span>
-          <svg class='resource-arrow link-arrow' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true' focusable='false'><path d='M7 17 17 7M7 7h10v10'/></svg>
-        </a>
-      </li>
-      <li>
-        <a class='resource-link' href='https://docs.jjosh.dev/' target='_blank' rel='noopener noreferrer' aria-label='Documentation on docs.jjosh.dev (opens in a new tab)'>
-          <span class='resource-copy'><strong>Documentation</strong><span>Bagiyo, Bayadak, and Buyaek guides, architecture, and runbooks.</span></span>
-          <svg class='resource-arrow link-arrow' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true' focusable='false'><path d='M7 17 17 7M7 7h10v10'/></svg>
-        </a>
-      </li>
+      @for (resource of resources; track resource.url) {
+        <li>
+          <a class='resource-link' [href]='resource.url' target='_blank' rel='noopener noreferrer'
+             [attr.aria-label]='resource.title + " (opens in a new tab)"'>
+            {{ resource.title }} <ng-container *ngTemplateOutlet="externalArrow" />
+          </a>
+        </li>
+      }
     </ul>
   </div>
 </section>
 
 <section id='contact' tabindex='-1' class='section-row contact-section' aria-labelledby='contact-title'>
-  <div class='contact-heading'>
-    <h2 id='contact-title' class='section-label'>Get in touch</h2>
-    <p>For project questions or a quick hello, email works best.</p>
-  </div>
+  <h2 id='contact-title' class='section-label'>Get in touch</h2>
   <div class='section-body contact-method'>
     <p id='contact-address' class='contact-address'>{{ email }}</p>
     <div class='contact-actions'>
-      <a class='primary-link contact-mail' [href]='"mailto:" + email' aria-describedby='contact-address'>Write an email <svg class='link-arrow' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true' focusable='false'><path d='M7 17 17 7M7 7h10v10'/></svg></a>
+      <a class='primary-link contact-mail' [href]='"mailto:" + email' aria-describedby='contact-address'>Email me <ng-container *ngTemplateOutlet="externalArrow" /></a>
       <button type='button' class='copy-email' (click)='copyEmail()'><svg class='button-icon' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.75' stroke-linejoin='round' aria-hidden='true' focusable='false'><rect x='9' y='9' width='12' height='12' rx='2'/><path d='M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1'/></svg>Copy email</button>
     </div>
     <p class='copy-status' role='status' aria-atomic='true'>{{ copyStatus() }}</p>
   </div>
 </section>
+
+<ng-template #externalArrow>
+  <svg class='link-arrow' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true' focusable='false'><path d='M7 17 17 7M7 7h10v10'/></svg>
+</ng-template>
