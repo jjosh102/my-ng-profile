@@ -1,4 +1,4 @@
-<header class='site-header'>
+<header class='site-header' (keydown.escape)='closeMenu(menuToggle)'>
   <div class='header-inner'>
     <a routerLink='/' class='wordmark' aria-label='jjosh home'>
       <svg class='brand-mark' viewBox='0 0 36 36' width='34' height='34' fill='none' aria-hidden='true'>
@@ -8,7 +8,15 @@
       </svg>
       jjosh
     </a>
-    <nav class='primary-nav' aria-label='Primary navigation'>
+    <button #menuToggle type='button' class='mobile-menu-toggle' aria-controls='primary-navigation'
+            [attr.aria-expanded]='menuOpen()' [attr.aria-label]='menuOpen() ? "Close menu" : "Open menu"'
+            (click)='menuOpen.set(!menuOpen())'>
+      <svg width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' aria-hidden='true'>
+        <path [attr.d]='menuOpen() ? "M6 6l12 12M6 18 18 6" : "M5 8h14M5 16h14"'/>
+      </svg>
+    </button>
+    <nav id='primary-navigation' class='primary-nav' aria-label='Primary navigation'
+         [class.is-open]='menuOpen()' (click)='menuOpen.set(false)'>
       <a routerLink='/' fragment='work' class='nav-link' [attr.aria-current]='activeSection() === "work" ? "location" : null'>Work</a>
       <a routerLink='/' fragment='about' class='nav-link' [attr.aria-current]='activeSection() === "about" ? "location" : null'>Experience</a>
       <a routerLink='/' fragment='resources' class='nav-link' [attr.aria-current]='activeSection() === "resources" ? "location" : null'>Resources</a>

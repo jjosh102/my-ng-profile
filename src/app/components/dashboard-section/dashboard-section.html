@@ -1,6 +1,9 @@
 <section class='hero' aria-labelledby='intro-title'>
   <div class='hero-layout'>
     <div class='hero-copy'>
+      <h1 id='intro-title'>Josh Piluden</h1>
+      <p class='hero-role'>{{ experience[0].role }} at <strong>{{ experience[0].company }}</strong></p>
+      <p class='print-source'>https://jjosh.dev/</p>
       <p class='location'>
         <svg width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.8' aria-hidden='true'>
           <path d='M20 10c0 5.8-8 12-8 12s-8-6.2-8-12a8 8 0 1 1 16 0Z'/>
@@ -8,9 +11,6 @@
         </svg>
         Philippines
       </p>
-      <h1 id='intro-title'>Josh Piluden</h1>
-      <p class='hero-role'>{{ experience[0].role }} at <strong>{{ experience[0].company }}</strong></p>
-      <p class='print-source'>https://jjosh.dev/</p>
       <div class='hero-actions'>
         <a [href]='"mailto:" + email' class='primary-link'>
           <svg width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linejoin='round' aria-hidden='true'>
@@ -59,14 +59,14 @@
           </a>
         </h3>
         <p>Power outages and weather alerts for Baguio and Benguet.</p>
-        <a class='project-link' href='https://jjosh.dev/work/bagiyo/' target='_blank' rel='noopener noreferrer' aria-label='Project notes for Bagiyo (opens in a new tab)'>
-          Project notes <ng-container *ngTemplateOutlet="externalArrow" />
-        </a>
       </div>
+      <a class='project-link' href='https://jjosh.dev/work/bagiyo/' target='_blank' rel='noopener noreferrer' aria-label='Project notes for Bagiyo (opens in a new tab)'>
+        Project notes <ng-container *ngTemplateOutlet="externalArrow" />
+      </a>
       <figure class='project-preview'>
-        <button #previewTrigger type='button' class='preview-trigger' aria-haspopup='dialog' aria-controls='project-preview-dialog' aria-label='View screenshot of Bagiyo' (click)='openPreview(projectPreview, previewViewport)'>
+        <button #previewTrigger type='button' class='preview-trigger' aria-haspopup='dialog' aria-controls='project-preview-dialog' aria-label='Preview Bagiyo' (click)='openPreview(projectPreview, previewViewport)'>
           <img src='images/bagiyo-preview.webp' width='1200' height='589' alt='Bagiyo local updates dashboard with power notices, scheduled outages, and area filters' loading='lazy' decoding='async'>
-          <span class='preview-caption'>View screenshot <ng-container *ngTemplateOutlet="externalArrow" /></span>
+          Preview
         </button>
       </figure>
       <dialog #projectPreview id='project-preview-dialog' class='screenshot-dialog' aria-labelledby='preview-title' aria-describedby='preview-help' [attr.data-zoomed]='previewZoomed()' (click)='closePreviewOnBackdrop($event, projectPreview)' (close)='previewTrigger.focus({ preventScroll: true })'>
@@ -92,6 +92,9 @@
   <div class='background-intro'>
     <h2 id='about-title' class='section-label'>Experience</h2>
     <p>I build web apps and automate reporting with C#, .NET, Angular and PostgreSQL.</p>
+    <div class='background-actions'>
+      <button type='button' class='print-profile' (click)='printProfile()'><svg class='button-icon' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.75' stroke-linejoin='round' aria-hidden='true' focusable='false'><path d='M7 8V3h10v5M7 17H4V9h16v8h-3'/><path d='M7 14h10v7H7z'/></svg>Print profile</button>
+    </div>
   </div>
   <div class='section-body'>
     <ol class='career-history' role='list' aria-label='Career history'>
@@ -105,9 +108,6 @@
         </li>
       }
     </ol>
-    <div class='background-actions'>
-      <button type='button' class='print-profile' (click)='printProfile()'><svg class='button-icon' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.75' stroke-linejoin='round' aria-hidden='true' focusable='false'><path d='M7 8V3h10v5M7 17H4V9h16v8h-3'/><path d='M7 14h10v7H7z'/></svg>Print profile</button>
-    </div>
   </div>
 </section>
 

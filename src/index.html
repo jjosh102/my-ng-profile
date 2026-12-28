@@ -9,6 +9,7 @@
   <meta name='theme-color' content='#141416'>
   <meta name='color-scheme' content='dark light'>
   <link rel='preload' as='font' type='font/woff2' href='fonts/inter-latin-variable.woff2' crossorigin>
+  <link rel='preload' as='font' type='font/woff2' href='fonts/newsreader-latin-500-normal.woff2' crossorigin>
   <link rel='icon' type='image/svg+xml' href='favicon.svg'>
   <script>
     // Set the saved theme before Angular boots; body is not available yet.
@@ -26,6 +27,13 @@
     })();
   </script>
   <style>
+    @font-face {
+      font-family: 'Newsreader';
+      font-weight: 500;
+      font-style: normal;
+      font-display: swap;
+      src: url('fonts/newsreader-latin-500-normal.woff2') format('woff2');
+    }
     @font-face {
       font-family: Inter;
       font-style: normal;

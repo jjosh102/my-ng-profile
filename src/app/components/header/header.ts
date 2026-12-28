@@ -15,6 +15,7 @@ export class Header {
   private readonly document = inject(DOCUMENT);
   private readonly destroyRef = inject(DestroyRef);
   readonly isDarkTheme = this.themeService.isDarkTheme;
+  readonly menuOpen = signal(false);
   readonly activeSection = signal('');
 
   constructor() {
@@ -47,6 +48,14 @@ export class Header {
     };
     const schedule = () => { if (!frame) frame = view.requestAnimationFrame(update); };
     const controller = new AbortController();
+    const dismiss = (event: Event) => {
+      if (this.menuOpen() && event.target instanceof Element && !event.target.closest('#primary-navigation, .mobile-menu-toggle')) {
+        this.menuOpen.set(false);
+      }
+    };
+    view.addEventListener('click', dismiss, { signal: controller.signal });
+    view.addEventListener('focusin', dismiss, { signal: controller.signal });
+    view.matchMedia('(max-width: 700px)').addEventListener('change', () => this.menuOpen.set(false), { signal: controller.signal });
     view.addEventListener('scroll', schedule, { passive: true, signal: controller.signal });
     view.addEventListener('resize', schedule, { signal: controller.signal });
     inject(Router).events.pipe(takeUntilDestroyed()).subscribe(event => {
@@ -57,6 +66,12 @@ export class Header {
       controller.abort();
       view.cancelAnimationFrame(frame);
     });
+  }
+
+  closeMenu(toggle: HTMLButtonElement): void {
+    if (!this.menuOpen()) return;
+    this.menuOpen.set(false);
+    toggle.focus();
   }
 
   onThemeToggle(): void {
